@@ -37,7 +37,6 @@ export const view: InstanceView<MediaPreviewViewInstance, MediaPreviewComponentS
       preventDefault: true,
       // The virtual DOM runtime uses this to attach move/up listeners while
       // the pointer is captured. It is intentionally runtime-only metadata.
-      // @ts-ignore
       trackPointerEvents: ['handleMediaPreviewPointerMove', 'handleMediaPreviewPointerUp'],
     },
     {

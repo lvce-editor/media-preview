@@ -7,7 +7,6 @@ import * as WebViewStates from '../src/parts/WebViewStates/WebViewStates.ts'
 
 beforeAll(() => {
   // workaround for jsdom not supporting DOMMatrixReadonly
-  // @ts-ignore
   globalThis.DOMMatrixReadOnly = class {
     a: number
     b: number
@@ -32,9 +31,8 @@ beforeAll(() => {
       const { a, b, c, d, e, f } = this
       return `matrix(${a}, ${b}, ${c}, ${d}, ${e}, ${f})`
     }
-  }
+  } as unknown as typeof DOMMatrixReadOnly
 
-  // @ts-ignore
   globalThis.DOMMatrix = class {
     a: number
     b: number
@@ -87,7 +85,7 @@ beforeAll(() => {
       const { a, b, c, d, e, f } = this
       return `matrix(${a}, ${b}, ${c}, ${d}, ${e}, ${f})`
     }
-  }
+  } as unknown as typeof DOMMatrix
 })
 
 test('handlePointerMove - down', () => {

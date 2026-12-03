@@ -13,6 +13,6 @@ export const formatBytes = (size: number): string => {
   if (unitIndex === 0) {
     return `${Math.trunc(value)} ${units[unitIndex]}`
   }
-  const formatted = value >= 10 ? value.toFixed(0) : value.toFixed(1)
+  const formatted = value.toFixed(value >= 10 ? 0 : 1)
   return `${formatted} ${units[unitIndex]}`
 }

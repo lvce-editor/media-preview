@@ -16,7 +16,7 @@ const waitForExpectation = async (assertion: () => Promise<void>): Promise<void>
 }
 
 const toAbsolutePath = (fileUri: string): string => {
-  return /^file:\/\/\/[a-z]:/i.test(fileUri) ? fileUri.slice('file:///'.length) : fileUri.slice('file://'.length)
+  return fileUri.slice(/^file:\/\/\/[a-z]:/i.test(fileUri) ? 'file:///'.length : 'file://'.length)
 }
 
 export const test: Test = async ({ expect, FileSystem, Locator, Main }) => {

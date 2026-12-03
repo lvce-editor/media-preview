@@ -7,13 +7,14 @@ export const test: Test = async ({ expect, Locator, Main }) => {
   await Main.openUri(uri)
 
   const preview = Locator('.MediaPreview')
+  // @ts-expect-error The pinned runner supports pointer event initialization at runtime.
   await preview.dispatchEvent('pointerdown', {
     bubbles: true,
     button: 1,
     clientX: 10,
     clientY: 10,
     pointerId: 1,
-  } as any)
+  })
 
   await expect(preview).toHaveClass('MediaPreview')
 }

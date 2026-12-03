@@ -56,8 +56,10 @@ export const getState = (id: number): State => {
   return serializeState(GetState.getState(id))
 }
 
-const wrapCommand = (fn: (id: number, ...params: readonly any[]) => unknown) => {
-  return (id: number, ...params: readonly any[]): State => {
+const wrapCommand = <TParameters extends readonly unknown[]>(
+  fn: (id: number, ...params: TParameters) => unknown,
+): ((id: number, ...params: TParameters) => State) => {
+  return (id: number, ...params: TParameters): State => {
     fn(id, ...params)
     return getState(id)
   }

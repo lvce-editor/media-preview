@@ -485,6 +485,8 @@ export const createInstanceWithApi = async (
         case 'pointerup':
           updateState(api.handlePointerUp(id, x, y))
           break
+        case undefined:
+          break
         case 'wheel':
           updateState(api.handleWheel(id, 0, 0, 0, x))
           break

@@ -3,7 +3,6 @@ import * as DomMatrix from '../src/index.js'
 
 beforeAll(() => {
   // workaround for jsdom not supporting DOMMatrixReadonly
-  // @ts-ignore
   globalThis.DOMMatrixReadOnly = class {
     a: number
     b: number
@@ -24,9 +23,8 @@ beforeAll(() => {
     translate(deltaX = 0, deltaY = 0): DOMMatrixReadOnly {
       return new DOMMatrixReadOnly([this.a, this.b, this.c, this.d, this.e + this.a * deltaX, this.f + this.d * deltaY])
     }
-  }
+  } as unknown as typeof DOMMatrixReadOnly
 
-  // @ts-ignore
   globalThis.DOMMatrix = class {
     a: number
     b: number
@@ -74,51 +72,17 @@ beforeAll(() => {
       this.f = newF
       return this
     }
-  }
+  } as unknown as typeof DOMMatrix
 })
 
-test('parseDomMatrix - prefix mismatch', () => {
-  const domMatrixString = ' matrix(1, 0, 0, 1, 154, 160)'
+test.each([
+  ' matrix(1, 0, 0, 1, 154, 160)',
+  'matrix(1, 0, 0, 1, 154, 160) ',
+  'matrix(1, 0, 0, 1, 154)',
+  'matrix(NaN, NaN, NaN, NaN, NaN, NaN)',
+])('uses identity for an invalid transform %s', (domMatrixString) => {
   const parsed = DomMatrix.parseDomMatrix(domMatrixString)
-  expect(parsed.a).toBe(1)
-  expect(parsed.b).toBe(0)
-  expect(parsed.c).toBe(0)
-  expect(parsed.d).toBe(1)
-  expect(parsed.e).toBe(0)
-  expect(parsed.f).toBe(0)
-})
-
-test('parseDomMatrix - postfix mismatch', () => {
-  const domMatrixString = 'matrix(1, 0, 0, 1, 154, 160) '
-  const parsed = DomMatrix.parseDomMatrix(domMatrixString)
-  expect(parsed.a).toBe(1)
-  expect(parsed.b).toBe(0)
-  expect(parsed.c).toBe(0)
-  expect(parsed.d).toBe(1)
-  expect(parsed.e).toBe(0)
-  expect(parsed.f).toBe(0)
-})
-
-test('parseDomMatrix - inner number count mismatch', () => {
-  const domMatrixString = 'matrix(1, 0, 0, 1, 154)'
-  const parsed = DomMatrix.parseDomMatrix(domMatrixString)
-  expect(parsed.a).toBe(1)
-  expect(parsed.b).toBe(0)
-  expect(parsed.c).toBe(0)
-  expect(parsed.d).toBe(1)
-  expect(parsed.e).toBe(0)
-  expect(parsed.f).toBe(0)
-})
-
-test('parseDomMatrix - NaN', () => {
-  const domMatrixString = 'matrix(NaN, NaN, NaN, NaN, NaN, NaN)'
-  const parsed = DomMatrix.parseDomMatrix(domMatrixString)
-  expect(parsed.a).toBe(1)
-  expect(parsed.b).toBe(0)
-  expect(parsed.c).toBe(0)
-  expect(parsed.d).toBe(1)
-  expect(parsed.e).toBe(0)
-  expect(parsed.f).toBe(0)
+  expect(parsed).toMatchObject({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
 })
 
 test('parseDomMatrix', () => {

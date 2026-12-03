@@ -2,7 +2,6 @@ import { beforeAll, expect, test } from '@jest/globals'
 import * as DomMatrix from '../src/index.js'
 
 beforeAll(() => {
-  // @ts-ignore
   globalThis.DOMMatrix = class {
     a: number
     b: number
@@ -51,7 +50,7 @@ beforeAll(() => {
       this.f = newF
       return this
     }
-  }
+  } as unknown as typeof DOMMatrix
 })
 
 test('stringifyDomMatrix', () => {
