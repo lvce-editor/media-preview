@@ -4,7 +4,6 @@ import * as HandleWheel from '../src/parts/HandleWheel/HandleWheel.ts'
 import * as WebViewStates from '../src/parts/WebViewStates/WebViewStates.ts'
 
 beforeAll(() => {
-  // @ts-ignore
   globalThis.DOMMatrix = class {
     a = 1
     b = 0
@@ -30,7 +29,7 @@ beforeAll(() => {
       this.f += y
       return this
     }
-  }
+  } as unknown as typeof DOMMatrix
 })
 
 const createState = (isFirefox = false): WebView => ({

@@ -1,5 +1,6 @@
 import { mergeClassNames, text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { MediaPreviewState } from '../MediaPreviewViewInstance/MediaPreviewViewInstance.ts'
+import { OpenInTextEditor } from '../UiStrings/UiStrings.ts'
 
 const handleOpenInTextEditor = 'handleOpenInTextEditor'
 
@@ -26,6 +27,6 @@ export const renderError = (state: Readonly<MediaPreviewState>): readonly Virtua
   }
   const messageNodes = [errorMessageNode, text(errorMessage)]
   return canOpenAsText
-    ? [errorNode, ...messageNodes, openInTextEditorButtonNode, text('Open in Text Editor')]
+    ? [errorNode, ...messageNodes, openInTextEditorButtonNode, text(OpenInTextEditor)]
     : [errorNode, ...messageNodes]
 }

@@ -10,7 +10,8 @@ export const test: Test = async ({ ClipBoard, Command, ContextMenu, expect, Loca
   const image = Locator('.MediaPreviewImage')
   await expect(image).toHaveCount(1)
   const states = await Command.execute('Viewlet.getAllStates')
-  const mediaPreview = Object.values(states).find(({ viewId }: any) => viewId === 'builtin.media-preview') as any
+  const viewlets = Object.values(states as Readonly<Record<string, { readonly uid: number; readonly viewId: string }>>)
+  const mediaPreview = viewlets.find(({ viewId }) => viewId === 'builtin.media-preview')!
   await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleContextMenu', 'image', 10, 10)
   await ContextMenu.selectItem('Copy Image')
 

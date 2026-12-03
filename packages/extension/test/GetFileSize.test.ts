@@ -7,32 +7,16 @@ beforeEach(() => {
   jest.resetAllMocks()
 })
 
-test('returns the blob byte size', async () => {
+test.each([
+  ['file:///workspace/image.png', 'file:///workspace/image.png'],
+  ['html:///workspace/image.png', 'html:///workspace/image.png'],
+  ['/workspace/image.png', 'file:///workspace/image.png'],
+  ['C:\\workspace\\image.png', 'file:///C:/workspace/image.png'],
+])('returns the blob size for %s', async (uri, expectedUri) => {
   readFileAsBlob.mockResolvedValue(new Blob(['hello']))
 
-  await expect(getFileSizeWithDependency('file:///workspace/image.png', readFileAsBlob)).resolves.toBe(5)
-  expect(readFileAsBlob).toHaveBeenCalledWith('file:///workspace/image.png')
-})
-
-test('returns the blob byte size for an html filesystem uri', async () => {
-  readFileAsBlob.mockResolvedValue(new Blob(['hello']))
-
-  await expect(getFileSizeWithDependency('html:///workspace/image.png', readFileAsBlob)).resolves.toBe(5)
-  expect(readFileAsBlob).toHaveBeenCalledWith('html:///workspace/image.png')
-})
-
-test('returns the blob byte size for an absolute disk path', async () => {
-  readFileAsBlob.mockResolvedValue(new Blob(['hello']))
-
-  await expect(getFileSizeWithDependency('/workspace/image.png', readFileAsBlob)).resolves.toBe(5)
-  expect(readFileAsBlob).toHaveBeenCalledWith('file:///workspace/image.png')
-})
-
-test('returns the blob byte size for an absolute Windows disk path', async () => {
-  readFileAsBlob.mockResolvedValue(new Blob(['hello']))
-
-  await expect(getFileSizeWithDependency('C:\\workspace\\image.png', readFileAsBlob)).resolves.toBe(5)
-  expect(readFileAsBlob).toHaveBeenCalledWith('file:///C:/workspace/image.png')
+  await expect(getFileSizeWithDependency(uri, readFileAsBlob)).resolves.toBe(5)
+  expect(readFileAsBlob).toHaveBeenCalledWith(expectedUri)
 })
 
 test('returns zero when the image cannot be read', async () => {

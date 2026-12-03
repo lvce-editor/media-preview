@@ -4,7 +4,6 @@ import * as SetSavedState from '../src/parts/SetSavedState/SetSavedState.ts'
 import * as WebViewStates from '../src/parts/WebViewStates/WebViewStates.ts'
 
 beforeAll(() => {
-  // @ts-ignore
   globalThis.DOMMatrixReadOnly = class {
     a: number
     b: number
@@ -21,7 +20,7 @@ beforeAll(() => {
       this.e = e
       this.f = f
     }
-  }
+  } as unknown as typeof DOMMatrixReadOnly
 })
 
 const createState = (): WebView => ({

@@ -3,7 +3,6 @@ import * as DomMatrix from '../src/index.js'
 
 beforeAll(() => {
   // workaround for jsdom not supporting DOMMatrixReadonly
-  // @ts-ignore
   globalThis.DOMMatrixReadOnly = class {
     a: number
     b: number
@@ -24,9 +23,8 @@ beforeAll(() => {
     translate(deltaX = 0, deltaY = 0): DOMMatrixReadOnly {
       return new DOMMatrixReadOnly([this.a, this.b, this.c, this.d, this.e + this.a * deltaX, this.f + this.d * deltaY])
     }
-  }
+  } as unknown as typeof DOMMatrixReadOnly
 
-  // @ts-ignore
   globalThis.DOMMatrix = class {
     a: number
     b: number
@@ -74,7 +72,7 @@ beforeAll(() => {
       this.f = newF
       return this
     }
-  }
+  } as unknown as typeof DOMMatrix
 })
 
 test('create', () => {

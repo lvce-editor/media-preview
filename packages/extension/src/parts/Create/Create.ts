@@ -4,7 +4,6 @@ import * as IsFirefox from '../IsFirefox/IsFirefox.ts'
 import * as PreviewStates from '../WebViewStates/WebViewStates.ts'
 
 export const create = (id: number): WebView => {
-  // @ts-ignore
   const preview: WebView = {
     domMatrix: DomMatrix.create(),
     error: false,

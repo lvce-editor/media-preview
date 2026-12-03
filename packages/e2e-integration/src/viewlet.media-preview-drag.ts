@@ -49,7 +49,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
   await expect(content).toHaveCSS('transform', 'matrix(1.5, 0, 0, 1.5, 30, 20)')
   await expect(preview).toHaveCSS('cursor', 'auto')
   const states = await Command.execute('Viewlet.getAllStates')
-  const mediaPreview = Object.values(states).find(({ viewId }: any) => viewId === 'builtin.media-preview') as any
+  const viewlets = Object.values(states as Readonly<Record<string, { readonly uid: number; readonly viewId: string }>>)
+  const mediaPreview = viewlets.find(({ viewId }) => viewId === 'builtin.media-preview')!
   await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleViewCommand', 'handleResetImage')
   await expect(content).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
   await Command.execute('PointerCapture.unmock')
