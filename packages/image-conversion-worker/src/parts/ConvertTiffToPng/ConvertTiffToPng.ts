@@ -12,10 +12,11 @@ type Decode = (buffer: Readonly<ArrayBuffer>) => DecodedImage
 type Encode = (image: Readonly<DecodedImage>) => Uint8Array
 
 const decodeTiff = (buffer: Readonly<ArrayBuffer>): DecodedImage => {
-  const [image] = tiffDecoder.decode(buffer)
-  if (!image) {
+  const images = tiffDecoder.decode(buffer)
+  if (images.length === 0) {
     throw new Error('TIFF contains no images')
   }
+  const [image] = images
   tiffDecoder.decodeImage(buffer, image)
   return {
     data: tiffDecoder.toRGBA8(image),

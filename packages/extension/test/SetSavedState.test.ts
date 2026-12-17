@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from '@jest/globals'
+import { beforeAll, beforeEach, expect, test } from '@jest/globals'
 import type { WebView } from '../src/parts/WebView/WebView.ts'
 import * as SetSavedState from '../src/parts/SetSavedState/SetSavedState.ts'
 import * as WebViewStates from '../src/parts/WebViewStates/WebViewStates.ts'
@@ -21,6 +21,10 @@ beforeAll(() => {
       this.f = f
     }
   } as unknown as typeof DOMMatrixReadOnly
+})
+
+beforeEach(() => {
+  WebViewStates.clear()
 })
 
 const createState = (): WebView => ({
