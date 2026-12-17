@@ -23,39 +23,10 @@ export const test: Test = async ({ Command, ContextMenu, expect, Locator, Main }
   const states = await Command.execute('Viewlet.getAllStates')
   const viewlets = Object.values(states as Readonly<Record<string, { readonly uid: number; readonly viewId: string }>>)
   const mediaPreview = viewlets.find(({ viewId }) => viewId === 'builtin.media-preview')!
-  await Command.execute(
-    'Viewlet.executeViewletCommand',
-    mediaPreview.uid,
-    'handleViewCommand',
-    'handleMediaPreviewWheel',
-    -100,
-    0,
-  )
-  await Command.execute(
-    'Viewlet.executeViewletCommand',
-    mediaPreview.uid,
-    'handleViewCommand',
-    'handleMediaPreviewPointerDown',
-    0,
-    0,
-    0,
-  )
-  await Command.execute(
-    'Viewlet.executeViewletCommand',
-    mediaPreview.uid,
-    'handleViewCommand',
-    'handleMediaPreviewPointerMove',
-    10,
-    20,
-  )
-  await Command.execute(
-    'Viewlet.executeViewletCommand',
-    mediaPreview.uid,
-    'handleViewCommand',
-    'handleMediaPreviewPointerUp',
-    10,
-    20,
-  )
+  await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleViewCommand', 'handleMediaPreviewWheel', -100, 0)
+  await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleViewCommand', 'handleMediaPreviewPointerDown', 0, 0, 0)
+  await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleViewCommand', 'handleMediaPreviewPointerMove', 10, 20)
+  await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleViewCommand', 'handleMediaPreviewPointerUp', 10, 20)
   const content = Locator('.MediaPreviewContent')
   await waitForExpectation(() => expect(content).toHaveCSS('transform', 'matrix(1.5, 0, 0, 1.5, 10, 20)'))
   await Command.execute('Viewlet.executeViewletCommand', mediaPreview.uid, 'handleContextMenu', 'image', 10, 10)

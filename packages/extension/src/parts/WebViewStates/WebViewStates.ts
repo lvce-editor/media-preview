@@ -13,3 +13,9 @@ export const get = (id: number): WebView => {
 export const remove = (id: number): void => {
   delete webViews[id]
 }
+
+export const clear = (): void => {
+  for (const key of Object.keys(webViews)) {
+    delete webViews[key]
+  }
+}

@@ -7,9 +7,7 @@ test('creates an object URL for the converted PNG', async () => {
   const convert = jest.fn<(blob: Blob) => Promise<Blob>>().mockResolvedValue(png)
   const createObjectUrl = jest.fn<(blob: Blob) => string>().mockReturnValue('blob:https://example.com/png-id')
 
-  await expect(convertTiffToPngUrlWithDependencies(tiff, convert, createObjectUrl)).resolves.toBe(
-    'blob:https://example.com/png-id',
-  )
+  await expect(convertTiffToPngUrlWithDependencies(tiff, convert, createObjectUrl)).resolves.toBe('blob:https://example.com/png-id')
   expect(convert).toHaveBeenCalledWith(tiff)
   expect(createObjectUrl).toHaveBeenCalledWith(png)
 })

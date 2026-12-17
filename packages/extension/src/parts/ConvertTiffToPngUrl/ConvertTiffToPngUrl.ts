@@ -7,11 +7,7 @@ const createObjectUrl = (blob: Blob): string => {
   return URL.createObjectURL(blob)
 }
 
-export const convertTiffToPngUrlWithDependencies = async (
-  tiff: Blob,
-  convert: ConvertTiffToPng,
-  createUrl: CreateObjectUrl,
-): Promise<string> => {
+export const convertTiffToPngUrlWithDependencies = async (tiff: Blob, convert: ConvertTiffToPng, createUrl: CreateObjectUrl): Promise<string> => {
   const png = await convert(tiff)
   return createUrl(png)
 }

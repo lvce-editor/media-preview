@@ -75,15 +75,13 @@ beforeAll(() => {
   } as unknown as typeof DOMMatrix
 })
 
-test.each([
-  ' matrix(1, 0, 0, 1, 154, 160)',
-  'matrix(1, 0, 0, 1, 154, 160) ',
-  'matrix(1, 0, 0, 1, 154)',
-  'matrix(NaN, NaN, NaN, NaN, NaN, NaN)',
-])('uses identity for an invalid transform %s', (domMatrixString) => {
-  const parsed = DomMatrix.parseDomMatrix(domMatrixString)
-  expect(parsed).toMatchObject({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
-})
+test.each([' matrix(1, 0, 0, 1, 154, 160)', 'matrix(1, 0, 0, 1, 154, 160) ', 'matrix(1, 0, 0, 1, 154)', 'matrix(NaN, NaN, NaN, NaN, NaN, NaN)'])(
+  'uses identity for an invalid transform %s',
+  (domMatrixString) => {
+    const parsed = DomMatrix.parseDomMatrix(domMatrixString)
+    expect(parsed).toMatchObject({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
+  },
+)
 
 test('parseDomMatrix', () => {
   const domMatrixString = 'matrix(1, 0, 0, 1, 154, 160)'

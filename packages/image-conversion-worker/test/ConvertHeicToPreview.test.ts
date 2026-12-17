@@ -4,9 +4,7 @@ import { convertHeicToPreviewWithDependencies } from '../src/parts/ConvertHeicTo
 
 const decode =
   jest.fn<
-    (options: {
-      readonly buffer: Uint8Array
-    }) => Promise<{ readonly data: Uint8ClampedArray; readonly height: number; readonly width: number }>
+    (options: { readonly buffer: Uint8Array }) => Promise<{ readonly data: Uint8ClampedArray; readonly height: number; readonly width: number }>
   >()
 const encodePreview =
   jest.fn<

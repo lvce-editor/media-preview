@@ -11,6 +11,7 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   <circle cx="50" cy="50" r="50" fill="red" />
 </svg>`,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   // act

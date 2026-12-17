@@ -26,7 +26,5 @@ export const renderError = (state: Readonly<MediaPreviewState>): readonly Virtua
     type: VirtualDomElements.Div,
   }
   const messageNodes = [errorMessageNode, text(errorMessage)]
-  return canOpenAsText
-    ? [errorNode, ...messageNodes, openInTextEditorButtonNode, text(OpenInTextEditor)]
-    : [errorNode, ...messageNodes]
+  return canOpenAsText ? [errorNode, ...messageNodes, openInTextEditorButtonNode, text(OpenInTextEditor)] : [errorNode, ...messageNodes]
 }

@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from '@jest/globals'
+import { beforeAll, beforeEach, expect, test } from '@jest/globals'
 import type { WebView } from '../src/parts/WebView/WebView.ts'
 import * as HandleWheel from '../src/parts/HandleWheel/HandleWheel.ts'
 import * as WebViewStates from '../src/parts/WebViewStates/WebViewStates.ts'
@@ -30,6 +30,10 @@ beforeAll(() => {
       return this
     }
   } as unknown as typeof DOMMatrix
+})
+
+beforeEach(() => {
+  WebViewStates.clear()
 })
 
 const createState = (isFirefox = false): WebView => ({

@@ -22,10 +22,6 @@ export const convertHeicToPreviewWithDependencies = async (
   return encodePreview(image, tier, options)
 }
 
-export const convertHeicToPreview = async (
-  heic: Readonly<Blob>,
-  tier: ImageTier,
-  options: ImageConversionOptions,
-): Promise<EncodedImage> => {
+export const convertHeicToPreview = async (heic: Readonly<Blob>, tier: ImageTier, options: ImageConversionOptions): Promise<EncodedImage> => {
   return convertHeicToPreviewWithDependencies(heic, tier, options, decodeHeic, encodeImageToPreview)
 }

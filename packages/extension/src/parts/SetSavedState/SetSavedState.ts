@@ -3,13 +3,7 @@ import type { WebView } from '../WebView/WebView.ts'
 import * as WebViewStates from '../WebViewStates/WebViewStates.ts'
 
 const getSavedDomMatrix = (savedState: unknown): DOMMatrixReadOnly => {
-  if (
-    savedState &&
-    typeof savedState === 'object' &&
-    'domMatrix' in savedState &&
-    typeof savedState.domMatrix === 'string' &&
-    savedState.domMatrix
-  ) {
+  if (savedState && typeof savedState === 'object' && 'domMatrix' in savedState && typeof savedState.domMatrix === 'string' && savedState.domMatrix) {
     return DomMatrix.parseDomMatrix(savedState.domMatrix)
   }
   return DomMatrix.create()

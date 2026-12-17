@@ -1,12 +1,5 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
-import {
-  executeCommand,
-  type MenuEntry,
-  type StatusBarItem,
-  type ViewContext,
-  type ViewEvent,
-  type VirtualDomViewInstance,
-} from '@lvce-editor/api'
+import { executeCommand, type MenuEntry, type StatusBarItem, type ViewContext, type ViewEvent, type VirtualDomViewInstance } from '@lvce-editor/api'
 import type { ImageConversionOptions, ImageSource } from '../ImageSource/ImageSource.ts'
 import * as MediaPreview from '../MediaPreview/MediaPreview.ts'
 import { render } from '../RenderMediaPreview/RenderMediaPreview.ts'
@@ -315,6 +308,7 @@ export const createInstanceWithApi = async (
     const requestGeneration = generation
     const errorMessage = await getImageErrorMessage(uri, api.exists)
     const { url: currentUrl } = state
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- disposed can be set by dispose() while getImageErrorMessage is awaited
     if (disposed || generation !== requestGeneration || currentUrl !== url) {
       return
     }
@@ -335,6 +329,7 @@ export const createInstanceWithApi = async (
     upgradePromise = (async (): Promise<void> => {
       try {
         const fullSource = await api.getFullResolutionUrl(requestUri, getConversionOptions(state))
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- disposed can be set by dispose() while getFullResolutionUrl is awaited
         if (disposed || generation !== requestGeneration || uri !== requestUri || currentSource.url !== previewSource.url) {
           revokeSource(fullSource)
           return
