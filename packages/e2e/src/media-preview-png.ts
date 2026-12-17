@@ -5,7 +5,7 @@ export const name = 'media-preview-png'
 // The fixture is decoded as text because the pinned test API does not expose a binary workspace write.
 export const skip = true
 
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
 
@@ -14,7 +14,8 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace 
   const text = await response.text()
   // TODO allow file system write to accept arraybuffer
   await FileSystem.writeFile(`${tmpDir}/test.png`, text)
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   // act
   await Main.openUri(`${tmpDir}/test.png`)
