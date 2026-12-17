@@ -73,15 +73,7 @@ export const getUrlWithDependencies = async (
 }
 
 export const getUrl = async (uri: string, options: ImageConversionOptions): Promise<ImageSource> => {
-  return getUrlWithDependencies(
-    uri,
-    readAsObjectUrl,
-    readFileAsBlob,
-    createObjectUrl,
-    convertHeicToPreviewUrl,
-    convertTiffToPngUrl,
-    options,
-  )
+  return getUrlWithDependencies(uri, readAsObjectUrl, readFileAsBlob, createObjectUrl, convertHeicToPreviewUrl, convertTiffToPngUrl, options)
 }
 
 export const getFullResolutionUrl = async (uri: string, options: ImageConversionOptions): Promise<ImageSource> => {

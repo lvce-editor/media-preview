@@ -9,10 +9,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main }) => {
   const uri = child + '/final image.svg'
   await FileSystem.mkdir(parent)
   await FileSystem.mkdir(child)
-  await FileSystem.writeFile(
-    uri,
-    '<svg width="8" height="8" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="8"/></svg>',
-  )
+  await FileSystem.writeFile(uri, '<svg width="8" height="8" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="8"/></svg>')
   await Main.openUri(uri)
 
   const image = Locator('.MediaPreviewImage')

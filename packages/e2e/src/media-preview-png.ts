@@ -5,7 +5,7 @@ export const name = 'media-preview-png'
 // The fixture is decoded as text because the pinned test API does not expose a binary workspace write.
 export const skip = true
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
 
@@ -14,7 +14,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main })
   const text = await response.text()
   // TODO allow file system write to accept arraybuffer
   await FileSystem.writeFile(`${tmpDir}/test.png`, text)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // act
   await Main.openUri(`${tmpDir}/test.png`)

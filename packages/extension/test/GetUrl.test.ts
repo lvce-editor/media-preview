@@ -129,28 +129,17 @@ test('keeps the existing object URL path for non-remote images', async () => {
   expect(createObjectUrl).not.toHaveBeenCalled()
 })
 
-test.each(['image.heic', 'image.HEIC', 'image.HEIF'])(
-  'converts HEIC/HEIF images to metadata-rich previews: %s',
-  async (fileName) => {
-    convertHeicToPreviewUrl.mockResolvedValue(previewSource)
-    const uri = `html:///workspace/${fileName}`
+test.each(['image.heic', 'image.HEIC', 'image.HEIF'])('converts HEIC/HEIF images to metadata-rich previews: %s', async (fileName) => {
+  convertHeicToPreviewUrl.mockResolvedValue(previewSource)
+  const uri = `html:///workspace/${fileName}`
 
-    await expect(
-      getUrlWithDependencies(
-        uri,
-        readAsObjectUrl,
-        readFileAsBlob,
-        createObjectUrl,
-        convertHeicToPreviewUrl,
-        convertTiffToPngUrl,
-        options,
-      ),
-    ).resolves.toBe(previewSource)
-    expect(readFileAsBlob).not.toHaveBeenCalled()
-    expect(createObjectUrl).not.toHaveBeenCalled()
-    expect(convertHeicToPreviewUrl).toHaveBeenCalledWith(uri, options)
-  },
-)
+  await expect(
+    getUrlWithDependencies(uri, readAsObjectUrl, readFileAsBlob, createObjectUrl, convertHeicToPreviewUrl, convertTiffToPngUrl, options),
+  ).resolves.toBe(previewSource)
+  expect(readFileAsBlob).not.toHaveBeenCalled()
+  expect(createObjectUrl).not.toHaveBeenCalled()
+  expect(convertHeicToPreviewUrl).toHaveBeenCalledWith(uri, options)
+})
 
 test('returns an empty source when a HEIC image cannot be read', async () => {
   convertHeicToPreviewUrl.mockRejectedValue(new Error('File not found'))
@@ -175,15 +164,7 @@ test.each(['image.tif', 'image.TIFF'])('converts TIFF images to an owned PNG sou
   const uri = `html:///workspace/${fileName}`
 
   await expect(
-    getUrlWithDependencies(
-      uri,
-      readAsObjectUrl,
-      readFileAsBlob,
-      createObjectUrl,
-      convertHeicToPreviewUrl,
-      convertTiffToPngUrl,
-      options,
-    ),
+    getUrlWithDependencies(uri, readAsObjectUrl, readFileAsBlob, createObjectUrl, convertHeicToPreviewUrl, convertTiffToPngUrl, options),
   ).resolves.toEqual(simpleSource('blob:https://example.com/png-id'))
   expect(readFileAsBlob).toHaveBeenCalledWith(uri)
   expect(createObjectUrl).not.toHaveBeenCalled()

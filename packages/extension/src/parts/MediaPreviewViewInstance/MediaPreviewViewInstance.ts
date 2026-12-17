@@ -1,12 +1,5 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
-import {
-  executeCommand,
-  type MenuEntry,
-  type StatusBarItem,
-  type ViewContext,
-  type ViewEvent,
-  type VirtualDomViewInstance,
-} from '@lvce-editor/api'
+import { executeCommand, type MenuEntry, type StatusBarItem, type ViewContext, type ViewEvent, type VirtualDomViewInstance } from '@lvce-editor/api'
 import type { ImageConversionOptions, ImageSource } from '../ImageSource/ImageSource.ts'
 import * as MediaPreview from '../MediaPreview/MediaPreview.ts'
 import { render } from '../RenderMediaPreview/RenderMediaPreview.ts'

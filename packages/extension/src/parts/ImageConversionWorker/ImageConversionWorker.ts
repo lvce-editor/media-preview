@@ -27,11 +27,7 @@ const getRpc = (): Promise<Rpc> => {
   return newRpcPromise
 }
 
-export const convertHeicToPreview = async (
-  heic: Blob,
-  tier: ImageTier,
-  options: ImageConversionOptions,
-): Promise<ConvertedImage> => {
+export const convertHeicToPreview = async (heic: Blob, tier: ImageTier, options: ImageConversionOptions): Promise<ConvertedImage> => {
   const rpc = await getRpc()
   return rpc.invoke('ImageConversion.convertHeicToPreview', heic, tier, options) as Promise<ConvertedImage>
 }

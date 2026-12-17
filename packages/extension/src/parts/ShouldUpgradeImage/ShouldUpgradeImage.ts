@@ -16,8 +16,7 @@ const isPositiveFiniteNumber = (value: number): boolean => {
 }
 
 export const shouldUpgradeImage = (options: Readonly<UpgradeImageOptions>): boolean => {
-  const { containerHeight, containerWidth, devicePixelRatio, originalHeight, originalWidth, previewHeight, previewWidth, scale } =
-    options
+  const { containerHeight, containerWidth, devicePixelRatio, originalHeight, originalWidth, previewHeight, previewWidth, scale } = options
   if (
     ![containerHeight, containerWidth, devicePixelRatio, originalHeight, originalWidth, previewHeight, previewWidth, scale].every(
       isPositiveFiniteNumber,

@@ -5,14 +5,7 @@ export const create = (init: readonly number[] = [1, 0, 0, 1, 0, 0]): DOMMatrixR
 }
 
 export const scaleUp = (domMatrix: ReadonlyDomMatrix, deltaScale: number): DOMMatrixReadOnly => {
-  return new DOMMatrixReadOnly([
-    domMatrix.a * deltaScale,
-    domMatrix.b,
-    domMatrix.c,
-    domMatrix.d * deltaScale,
-    domMatrix.e,
-    domMatrix.f,
-  ])
+  return new DOMMatrixReadOnly([domMatrix.a * deltaScale, domMatrix.b, domMatrix.c, domMatrix.d * deltaScale, domMatrix.e, domMatrix.f])
 }
 
 export const scaleDown = (domMatrix: ReadonlyDomMatrix, deltaScale: number): DOMMatrixReadOnly => {
@@ -20,11 +13,7 @@ export const scaleDown = (domMatrix: ReadonlyDomMatrix, deltaScale: number): DOM
 }
 
 export const zoomInto = (domMatrix: ReadonlyDomMatrix, zoomFactor: number, relativeX: number, relativeY: number): DOMMatrix => {
-  return new DOMMatrix()
-    .translateSelf(relativeX, relativeY)
-    .scaleSelf(zoomFactor)
-    .translateSelf(-relativeX, -relativeY)
-    .multiplySelf(domMatrix)
+  return new DOMMatrix().translateSelf(relativeX, relativeY).scaleSelf(zoomFactor).translateSelf(-relativeX, -relativeY).multiplySelf(domMatrix)
 }
 
 // workaround for browser bug

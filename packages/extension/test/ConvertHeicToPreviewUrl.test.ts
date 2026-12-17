@@ -94,9 +94,7 @@ beforeEach((): void => {
 test('does not access cache or hash when caching is disabled', async () => {
   getSetting.mockResolvedValue(false)
   const cache = createCache()
-  await expect(
-    convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache)),
-  ).resolves.toMatchObject({
+  await expect(convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache))).resolves.toMatchObject({
     tier: 'preview',
     url: 'blob:https://example.com/preview-id',
   })
@@ -179,9 +177,7 @@ test('falls back to displaying a converted image when cache reads or writes fail
   const cache = createCache()
   cache.getCacheItem.mockRejectedValue(new Error('cache unavailable'))
   cache.setCacheItem.mockRejectedValue(new Error('cache unavailable'))
-  await expect(
-    convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache)),
-  ).resolves.toMatchObject({
+  await expect(convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache))).resolves.toMatchObject({
     tier: 'preview',
     url: 'blob:https://example.com/preview-id',
   })
@@ -211,7 +207,7 @@ test('marks an uncapped preview as already full resolution', async () => {
   getSetting.mockResolvedValue(false)
   convert.mockResolvedValue({ blob: preview, height: 768, originalHeight: 768, originalWidth: 1024, width: 1024 })
   const cache = createCache()
-  await expect(
-    convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache)),
-  ).resolves.toMatchObject({ isFullResolution: true })
+  await expect(convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache))).resolves.toMatchObject({
+    isFullResolution: true,
+  })
 })

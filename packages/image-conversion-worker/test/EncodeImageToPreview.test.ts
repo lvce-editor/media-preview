@@ -16,9 +16,7 @@ const getContext = jest.fn().mockReturnValue({ putImageData })
 const convertToBlob = jest.fn<(options?: Readonly<ImageEncodeOptions>) => Promise<Blob>>()
 const canvas = { convertToBlob, getContext } as unknown as OffscreenCanvas
 const createCanvas = jest.fn<(width: number, height: number) => OffscreenCanvas>().mockReturnValue(canvas)
-const createImageData = jest
-  .fn<(data: Readonly<ArrayLike<number>>, width: number, height: number) => ImageData>()
-  .mockReturnValue(imageData)
+const createImageData = jest.fn<(data: Readonly<ArrayLike<number>>, width: number, height: number) => ImageData>().mockReturnValue(imageData)
 
 beforeEach(() => {
   jest.clearAllMocks()
@@ -125,9 +123,7 @@ test('caps a large preview at 2048 pixels without changing its aspect ratio', as
   const webp = new Blob(['webp'], { type: 'image/webp' })
   convertToBlob.mockResolvedValue(webp)
 
-  await expect(
-    encodeImageToPreviewWithDependencies(largeImage, 'preview', options, createLargeCanvas, createImageData),
-  ).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(largeImage, 'preview', options, createLargeCanvas, createImageData)).resolves.toEqual({
     blob: webp,
     height: 1536,
     originalHeight: 3072,
@@ -163,13 +159,7 @@ test('uses the supplied preview dimension and WebP quality', async () => {
   convertToBlob.mockResolvedValue(webp)
 
   await expect(
-    encodeImageToPreviewWithDependencies(
-      largeImage,
-      'preview',
-      { previewMaxDimension: 1024, webpQuality: 0.5 },
-      createCustomCanvas,
-      createImageData,
-    ),
+    encodeImageToPreviewWithDependencies(largeImage, 'preview', { previewMaxDimension: 1024, webpQuality: 0.5 }, createCustomCanvas, createImageData),
   ).resolves.toMatchObject({ height: 768, width: 1024 })
 
   expect(createCustomCanvas).toHaveBeenNthCalledWith(2, 1024, 768)
@@ -185,13 +175,11 @@ test('keeps the original dimensions for the full tier', async () => {
   const webp = new Blob(['webp'], { type: 'image/webp' })
   convertToBlob.mockResolvedValue(webp)
 
-  await expect(encodeImageToPreviewWithDependencies(largeImage, 'full', options, createCanvas, createImageData)).resolves.toEqual(
-    {
-      blob: webp,
-      height: 3072,
-      originalHeight: 3072,
-      originalWidth: 4096,
-      width: 4096,
-    },
-  )
+  await expect(encodeImageToPreviewWithDependencies(largeImage, 'full', options, createCanvas, createImageData)).resolves.toEqual({
+    blob: webp,
+    height: 3072,
+    originalHeight: 3072,
+    originalWidth: 4096,
+    width: 4096,
+  })
 })

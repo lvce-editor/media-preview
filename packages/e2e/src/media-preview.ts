@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'media-preview'
 
-export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
@@ -11,7 +11,7 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   <circle cx="50" cy="50" r="50" fill="red" />
 </svg>`,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // act
   await Main.openUri(`${tmpDir}/test.svg`)

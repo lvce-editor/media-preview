@@ -4,9 +4,7 @@ type ConvertHeicToPreview = (heic: Blob, tier: ImageTier, options: ImageConversi
 type CreateObjectUrl = (blob: Blob) => string
 type GetFileHash = (uri: string) => Promise<string>
 type GetPreference = (key: string) => Promise<unknown>
-type GetCacheStorageItem = (
-  key: string,
-) => Promise<{ readonly blob: Blob; readonly headers: Readonly<Record<string, string>> } | null>
+type GetCacheStorageItem = (key: string) => Promise<{ readonly blob: Blob; readonly headers: Readonly<Record<string, string>> } | null>
 type SetCacheStorageItem = (key: string, blob: Blob, headers: Readonly<Record<string, string>>) => Promise<unknown>
 type ReadFileAsBlob = (uri: string) => Promise<Blob>
 
@@ -57,11 +55,7 @@ const getMetadata = (headers: ReadonlyHeaders, tier: ImageTier): Omit<ConvertedI
   return { height, originalHeight, originalWidth, width }
 }
 
-const getCachedImage = async (
-  getCacheItem: GetCacheStorageItem,
-  key: string,
-  tier: ImageTier,
-): Promise<ConvertedImage | undefined> => {
+const getCachedImage = async (getCacheItem: GetCacheStorageItem, key: string, tier: ImageTier): Promise<ConvertedImage | undefined> => {
   try {
     const item = await getCacheItem(key)
     if (!item) {
