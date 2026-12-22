@@ -1,7 +1,7 @@
 import * as DomMatrix from '@lvce-editor/dom-matrix'
 import type { WebView } from '../WebView/WebView.ts'
 import * as IsFirefox from '../IsFirefox/IsFirefox.ts'
-import * as PreviewStates from '../WebViewStates/WebViewStates.ts'
+import * as WebViewStates from '../WebViewStates/WebViewStates.ts'
 
 export const create = (id: number): WebView => {
   const preview: WebView = {
@@ -17,6 +17,6 @@ export const create = (id: number): WebView => {
     webpQuality: 0.9,
     zoomFactor: 200,
   }
-  PreviewStates.set(id, preview)
+  WebViewStates.set(id, preview)
   return preview
 }

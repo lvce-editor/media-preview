@@ -100,7 +100,7 @@ test('handlePointerMove - down', () => {
   const newState = WebViewStates.get(id)
   expect(newState.pointerOffsetX).toBe(0)
   expect(newState.pointerOffsetY).toBe(1)
-  expect(newState.domMatrix).toEqual({
+  expect({ ...newState.domMatrix }).toStrictEqual({
     a: 1,
     b: 0,
     c: 0,

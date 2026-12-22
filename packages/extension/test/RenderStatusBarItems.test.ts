@@ -21,7 +21,7 @@ test('renders image metadata as two status bar items', () => {
       webpQuality: 0.9,
       width: 640,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     {
       ariaLabel: 'Image dimensions: 640 by 480 pixels',
       name: 'media-preview-dimensions',

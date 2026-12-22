@@ -25,7 +25,7 @@ const state = {
 test('renders the image inside a wrapper', () => {
   const dom = render(state)
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'MediaPreview',
@@ -72,7 +72,7 @@ test('renders an error without an image', () => {
     errorMessage: 'Image could not be found',
   })
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 1,
       className: 'MediaPreview',

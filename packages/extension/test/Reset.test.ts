@@ -42,16 +42,9 @@ test('resets zoom, drag offset, and pointer state', () => {
 
   Reset.reset(id)
 
-  expect(WebViewStates.get(id)).toEqual({
+  expect(WebViewStates.get(id)).toStrictEqual({
     ...state,
-    domMatrix: {
-      a: 1,
-      b: 0,
-      c: 0,
-      d: 1,
-      e: 0,
-      f: 0,
-    },
+    domMatrix: new DOMMatrixReadOnly([1, 0, 0, 1, 0, 0]),
     pointerDown: false,
     pointerOffsetX: 0,
     pointerOffsetY: 0,

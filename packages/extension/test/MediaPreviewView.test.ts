@@ -5,13 +5,13 @@ test('contributes a virtual dom media preview view', () => {
   expect(view.id).toBe(viewId)
   expect(view.kind).toBe('virtualDom')
   expect(view.create).toBeDefined()
-  expect(view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewImageLoad')?.params).toEqual([
+  expect(view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewImageLoad')?.params).toStrictEqual([
     'handleMediaPreviewImageLoad',
     'event.currentTarget.dataset.sourceUrl',
     'event.currentTarget.naturalWidth',
     'event.currentTarget.naturalHeight',
   ])
-  expect(view.eventListeners?.map((listener) => listener.name)).toEqual([
+  expect(view.eventListeners?.map((listener) => listener.name)).toStrictEqual([
     'handleMediaPreviewImageError',
     'handleMediaPreviewImageLoad',
     'handleOpenInTextEditor',
@@ -21,12 +21,12 @@ test('contributes a virtual dom media preview view', () => {
     'handleMediaPreviewPointerUp',
     'handleMediaPreviewWheel',
   ])
-  expect(view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewImageError')?.params).toEqual([
+  expect(view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewImageError')?.params).toStrictEqual([
     'handleMediaPreviewImageError',
     'event.currentTarget.dataset.sourceUrl',
   ])
   const wheelListener = view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewWheel')
-  expect(wheelListener?.params).toEqual([
+  expect(wheelListener?.params).toStrictEqual([
     'handleMediaPreviewWheel',
     'event.deltaY',
     'event.deltaMode',
@@ -36,7 +36,7 @@ test('contributes a virtual dom media preview view', () => {
   ])
   expect(wheelListener?.passive).toBe(true)
   expect(wheelListener?.preventDefault).toBeUndefined()
-  expect(view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewKeyDown')?.params).toEqual([
+  expect(view.eventListeners?.find((listener) => listener.name === 'handleMediaPreviewKeyDown')?.params).toStrictEqual([
     'handleMediaPreviewKeyDown',
     'event.key',
   ])

@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from '@jest/globals'
 import * as Create from '../src/parts/Create/Create.js'
 import * as HandlePointerDown from '../src/parts/HandlePointerDown/HandlePointerDown.js'
-import * as PreviewStates from '../src/parts/WebViewStates/WebViewStates.ts'
+import * as WebViewStates from '../src/parts/WebViewStates/WebViewStates.ts'
 
 beforeAll(() => {
   // workaround for jsdom not supporting DOMMatrixReadonly
@@ -92,7 +92,7 @@ test('handlePointerDown', async () => {
   const y = 20
   Create.create(id)
   HandlePointerDown.handlePointerDown(id, x, y)
-  const newState = PreviewStates.get(id)
+  const newState = WebViewStates.get(id)
   expect(newState.pointerOffsetX).toBe(10)
   expect(newState.pointerOffsetY).toBe(20)
 })
