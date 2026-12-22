@@ -27,7 +27,7 @@ test('draws the decoded RGBA pixels and encodes a full-size WebP preview', async
   const webp = new Blob(['webp'], { type: 'image/webp' })
   convertToBlob.mockResolvedValue(webp)
 
-  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toStrictEqual({
     blob: webp,
     height: 1,
     originalHeight: 1,
@@ -46,7 +46,7 @@ test('accepts a browser-native PNG fallback', async () => {
   const png = new Blob(['png'], { type: 'image/png' })
   convertToBlob.mockResolvedValue(png)
 
-  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toStrictEqual({
     blob: png,
     height: 1,
     originalHeight: 1,
@@ -61,7 +61,7 @@ test('explicitly encodes PNG when WebP encoding fails', async () => {
   const png = new Blob(['png'], { type: 'image/png' })
   convertToBlob.mockRejectedValueOnce(new Error('WebP is unavailable')).mockResolvedValueOnce(png)
 
-  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toStrictEqual({
     blob: png,
     height: 1,
     originalHeight: 1,
@@ -78,7 +78,7 @@ test('explicitly encodes PNG when WebP returns an unsupported format', async () 
   const png = new Blob(['png'], { type: 'image/png' })
   convertToBlob.mockResolvedValueOnce(jpeg).mockResolvedValueOnce(png)
 
-  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(image, 'preview', options, createCanvas, createImageData)).resolves.toStrictEqual({
     blob: png,
     height: 1,
     originalHeight: 1,
@@ -123,7 +123,7 @@ test('caps a large preview at 2048 pixels without changing its aspect ratio', as
   const webp = new Blob(['webp'], { type: 'image/webp' })
   convertToBlob.mockResolvedValue(webp)
 
-  await expect(encodeImageToPreviewWithDependencies(largeImage, 'preview', options, createLargeCanvas, createImageData)).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(largeImage, 'preview', options, createLargeCanvas, createImageData)).resolves.toStrictEqual({
     blob: webp,
     height: 1536,
     originalHeight: 3072,
@@ -175,7 +175,7 @@ test('keeps the original dimensions for the full tier', async () => {
   const webp = new Blob(['webp'], { type: 'image/webp' })
   convertToBlob.mockResolvedValue(webp)
 
-  await expect(encodeImageToPreviewWithDependencies(largeImage, 'full', options, createCanvas, createImageData)).resolves.toEqual({
+  await expect(encodeImageToPreviewWithDependencies(largeImage, 'full', options, createCanvas, createImageData)).resolves.toStrictEqual({
     blob: webp,
     height: 3072,
     originalHeight: 3072,

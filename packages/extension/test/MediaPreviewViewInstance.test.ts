@@ -267,7 +267,7 @@ test('renders image dimensions and file size as status bar items', async () => {
   const api = createApi()
   const instance = await createInstanceWithApi(context, api)
 
-  expect(instance.renderStatusBarItems()).toEqual([
+  expect(instance.renderStatusBarItems()).toStrictEqual([
     {
       ariaLabel: 'Image dimensions unavailable',
       name: 'media-preview-dimensions',
@@ -284,7 +284,7 @@ test('renders image dimensions and file size as status bar items', async () => {
 
   instance.handleMediaPreviewImageLoad('blob:https://example.com/image-id', 640, 480)
 
-  expect(instance.renderStatusBarItems()[0]).toEqual({
+  expect(instance.renderStatusBarItems()[0]).toStrictEqual({
     ariaLabel: 'Image dimensions: 640 by 480 pixels',
     name: 'media-preview-dimensions',
     text: '640 × 480',
@@ -323,8 +323,8 @@ test('shows the image context menu and provides image commands', async () => {
   await instance.handleEvent?.({ name: 'image', type: 'contextmenu', x: 10, y: 20 })
 
   expect(showContextMenu).toHaveBeenCalledWith('mediaPreview.image', 10, 20)
-  await expect(instance.getMenuEntries('unknown')).resolves.toEqual([])
-  await expect(instance.getMenuEntries('mediaPreview.image')).resolves.toEqual([
+  await expect(instance.getMenuEntries('unknown')).resolves.toStrictEqual([])
+  await expect(instance.getMenuEntries('mediaPreview.image')).resolves.toStrictEqual([
     {
       args: ['/workspace/image.png'],
       command: 'ClipBoard.writeText',
@@ -373,7 +373,7 @@ test('updates the inline transform without generating dynamic css', async () => 
   instance.handleMediaPreviewWheel(70, 0, 0, 0, 0)
 
   const newDom = instance.render()
-  expect(newDom).not.toEqual(oldDom)
+  expect(newDom).not.toStrictEqual(oldDom)
   expect(newDom[1]).toMatchObject({ style: 'transform: matrix(2, 0, 0, 2, 10, 20);' })
   expect(instance.getCss()).toBe('')
 })
@@ -382,7 +382,7 @@ test('saves the URI with preview state and disposes the preview instance', async
   const api = createApi()
   const instance = await createInstanceWithApi(context, api)
 
-  await expect(instance.saveState()).resolves.toEqual({
+  await expect(instance.saveState()).resolves.toStrictEqual({
     domMatrix: initialState.domMatrixString,
     uri: '/workspace/image.png',
   })
@@ -397,7 +397,7 @@ test('saves and copies the navigated image URI', async () => {
 
   await instance.handleMediaPreviewKeyDown('ArrowRight')
 
-  await expect(instance.saveState()).resolves.toEqual({
+  await expect(instance.saveState()).resolves.toStrictEqual({
     domMatrix: initialState.domMatrixString,
     uri: '/workspace/next.png',
   })

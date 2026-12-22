@@ -127,7 +127,7 @@ test.each([
   const cache = createCache()
   await convertHeicToPreviewUrlWithDependencies(uri, tier, options, createDependencies(cache))
   expect(convert).toHaveBeenCalledWith(heic, tier, options)
-  expect(cache.putKeys).toEqual([cacheKey])
+  expect(cache.putKeys).toStrictEqual([cacheKey])
   expect(cache.putItems[0].blob).toBe(preview)
   expect(cache.putItems[0].headers['content-type']).toBe('image/webp')
   expect(cache.putItems[0].headers['content-length']).toBe(String(preview.size))
@@ -144,7 +144,7 @@ test('changed conversion options use a distinct key', async () => {
   const cache = createCache({ [originalKey]: createCachedItem(preview, convertedPreview) })
   await convertHeicToPreviewUrlWithDependencies(uri, 'preview', customOptions, createDependencies(cache))
   expect(convert).toHaveBeenCalledWith(heic, 'preview', customOptions)
-  expect(cache.putKeys).toEqual([`${cacheKeyPrefix}/preview-1024-quality-0.5.webp`])
+  expect(cache.putKeys).toStrictEqual([`${cacheKeyPrefix}/preview-1024-quality-0.5.webp`])
 })
 
 test('changed file content hashes use a distinct key', async () => {
@@ -156,7 +156,7 @@ test('changed file content hashes use a distinct key', async () => {
   await convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache))
   expect(cache.getCacheItem).toHaveBeenCalledWith(newKey)
   expect(convert).toHaveBeenCalledWith(heic, 'preview', options)
-  expect(cache.putKeys).toEqual([newKey])
+  expect(cache.putKeys).toStrictEqual([newKey])
 })
 
 test.each([
@@ -169,7 +169,7 @@ test.each([
   await convertHeicToPreviewUrlWithDependencies(uri, 'preview', options, createDependencies(cache))
   expect(readFileAsBlob).toHaveBeenCalledWith(uri)
   expect(convert).toHaveBeenCalledWith(heic, 'preview', options)
-  expect(cache.putKeys).toEqual([cacheKey])
+  expect(cache.putKeys).toStrictEqual([cacheKey])
 })
 
 test('falls back to displaying a converted image when cache reads or writes fail', async () => {
@@ -200,7 +200,7 @@ test('rejects a non-full-resolution item for full-resolution requests', async ()
   const cache = createCache({ [cacheKey]: createCachedItem(preview, convertedPreview) })
   await convertHeicToPreviewUrlWithDependencies(uri, 'full', options, createDependencies(cache))
   expect(convert).toHaveBeenCalledWith(heic, 'full', options)
-  expect(cache.putKeys).toEqual([cacheKey])
+  expect(cache.putKeys).toStrictEqual([cacheKey])
 })
 
 test('marks an uncapped preview as already full resolution', async () => {

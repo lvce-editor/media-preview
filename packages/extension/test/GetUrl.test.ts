@@ -56,7 +56,7 @@ test('uses the provider object URL for remote images', async () => {
       convertTiffToPngUrl,
       options,
     ),
-  ).resolves.toEqual(simpleSource('blob:https://example.com/image-id'))
+  ).resolves.toStrictEqual(simpleSource('blob:https://example.com/image-id'))
   expect(readAsObjectUrl).toHaveBeenCalledWith('remote-ssh:///workspace/image.png')
   expect(readFileAsBlob).not.toHaveBeenCalled()
   expect(createObjectUrl).not.toHaveBeenCalled()
@@ -81,7 +81,7 @@ test('uses the provider object URL for remote SVGs', async () => {
       convertTiffToPngUrl,
       options,
     ),
-  ).resolves.toEqual(simpleSource('blob:https://example.com/icon-id'))
+  ).resolves.toStrictEqual(simpleSource('blob:https://example.com/icon-id'))
 })
 
 test('returns an empty source when a remote file could not be read', async () => {
@@ -101,7 +101,7 @@ test('returns an empty source when a remote file could not be read', async () =>
       convertTiffToPngUrl,
       options,
     ),
-  ).resolves.toEqual(simpleSource(''))
+  ).resolves.toStrictEqual(simpleSource(''))
   expect(createObjectUrl).not.toHaveBeenCalled()
   expect(convertHeicToPreviewUrl).not.toHaveBeenCalled()
 })
@@ -123,7 +123,7 @@ test('keeps the existing object URL path for non-remote images', async () => {
       convertTiffToPngUrl,
       options,
     ),
-  ).resolves.toEqual(simpleSource('https://example.com/image.png'))
+  ).resolves.toStrictEqual(simpleSource('https://example.com/image.png'))
   expect(readAsObjectUrl).toHaveBeenCalledWith('html:///workspace/image.png')
   expect(readFileAsBlob).not.toHaveBeenCalled()
   expect(createObjectUrl).not.toHaveBeenCalled()
@@ -154,7 +154,7 @@ test('returns an empty source when a HEIC image cannot be read', async () => {
       convertTiffToPngUrl,
       options,
     ),
-  ).resolves.toEqual(simpleSource(''))
+  ).resolves.toStrictEqual(simpleSource(''))
 })
 
 test.each(['image.tif', 'image.TIFF'])('converts TIFF images to an owned PNG source: %s', async (fileName) => {
@@ -165,7 +165,7 @@ test.each(['image.tif', 'image.TIFF'])('converts TIFF images to an owned PNG sou
 
   await expect(
     getUrlWithDependencies(uri, readAsObjectUrl, readFileAsBlob, createObjectUrl, convertHeicToPreviewUrl, convertTiffToPngUrl, options),
-  ).resolves.toEqual(simpleSource('blob:https://example.com/png-id'))
+  ).resolves.toStrictEqual(simpleSource('blob:https://example.com/png-id'))
   expect(readFileAsBlob).toHaveBeenCalledWith(uri)
   expect(createObjectUrl).not.toHaveBeenCalled()
   expect(convertTiffToPngUrl).toHaveBeenCalledWith(tiff)
@@ -185,5 +185,5 @@ test('returns an empty source when a TIFF image cannot be converted', async () =
       convertTiffToPngUrl,
       options,
     ),
-  ).resolves.toEqual(simpleSource(''))
+  ).resolves.toStrictEqual(simpleSource(''))
 })

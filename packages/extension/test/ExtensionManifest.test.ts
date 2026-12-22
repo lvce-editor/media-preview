@@ -14,7 +14,7 @@ test('uses the media preview worker name', () => {
 })
 
 test('defines HEIC conversion caching as disabled by default', () => {
-  expect(manifest.configuration['mediaPreview.cachingEnabled']).toEqual(
+  expect(manifest.configuration['mediaPreview.cachingEnabled']).toStrictEqual(
     expect.objectContaining({
       default: false,
       type: 'boolean',

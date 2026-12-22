@@ -51,7 +51,7 @@ test.each([
 
   SetSavedState.setSavedState(id, savedState)
 
-  expect(WebViewStates.get(id).domMatrix).toEqual({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
+  expect(WebViewStates.get(id).domMatrix).toStrictEqual(new DOMMatrixReadOnly([1, 0, 0, 1, 0, 0]))
 })
 
 test('restores a saved matrix', () => {
@@ -60,5 +60,5 @@ test('restores a saved matrix', () => {
 
   SetSavedState.setSavedState(id, { domMatrix: 'matrix(1, 0, 0, 1, 10, 20)' })
 
-  expect(WebViewStates.get(id).domMatrix).toEqual({ a: 1, b: 0, c: 0, d: 1, e: 10, f: 20 })
+  expect({ ...WebViewStates.get(id).domMatrix }).toStrictEqual({ a: 1, b: 0, c: 0, d: 1, e: 10, f: 20 })
 })
