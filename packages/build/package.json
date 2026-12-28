@@ -10,7 +10,7 @@
   "license": "MIT",
   "devDependencies": {
     "@lvce-editor/package-extension": "^3.7.0",
-    "@lvce-editor/server": "0.121.4",
+    "@lvce-editor/server": "0.131.1",
     "esbuild": "^0.28.2"
   }
 }
