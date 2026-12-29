@@ -21,7 +21,7 @@ const getRpc = (): Promise<Rpc> => {
     return rpcPromise
   }
   const newRpcPromise = createRpc({
-    id: 'builtin.media-preview.image-conversion-worker',
+    id: 'builtin.media-preview.heic-conversion-worker',
   })
   state.rpcPromise = newRpcPromise
   return newRpcPromise
@@ -30,9 +30,4 @@ const getRpc = (): Promise<Rpc> => {
 export const convertHeicToPreview = async (heic: Blob, tier: ImageTier, options: ImageConversionOptions): Promise<ConvertedImage> => {
   const rpc = await getRpc()
   return rpc.invoke('ImageConversion.convertHeicToPreview', heic, tier, options) as Promise<ConvertedImage>
-}
-
-export const convertTiffToPng = async (tiff: Blob): Promise<Blob> => {
-  const rpc = await getRpc()
-  return rpc.invoke('ImageConversion.convertTiffToPng', tiff) as Promise<Blob>
 }

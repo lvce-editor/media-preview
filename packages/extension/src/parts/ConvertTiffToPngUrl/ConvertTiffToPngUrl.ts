@@ -1,4 +1,4 @@
-import * as ImageConversionWorker from '../ImageConversionWorker/ImageConversionWorker.ts'
+import * as TiffConversionWorker from '../TiffConversionWorker/TiffConversionWorker.ts'
 
 type ConvertTiffToPng = (tiff: Blob) => Promise<Blob>
 type CreateObjectUrl = (blob: Blob) => string
@@ -13,5 +13,5 @@ export const convertTiffToPngUrlWithDependencies = async (tiff: Blob, convert: C
 }
 
 export const convertTiffToPngUrl = async (tiff: Blob): Promise<string> => {
-  return convertTiffToPngUrlWithDependencies(tiff, ImageConversionWorker.convertTiffToPng, createObjectUrl)
+  return convertTiffToPngUrlWithDependencies(tiff, TiffConversionWorker.convertTiffToPng, createObjectUrl)
 }

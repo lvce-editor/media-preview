@@ -20,7 +20,8 @@ const main = () => {
       '--external:node:worker_threads',
       '--watch',
       'packages/extension/src/mediaPreviewMain.ts',
-      'packages/image-conversion-worker/src/imageConversionWorkerMain.ts',
+      'packages/heic-conversion-worker/src/heicConversionWorkerMain.ts',
+      'packages/tiff-conversion-worker/src/tiffConversionWorkerMain.ts',
       '--outdir=packages/extension/dist',
     ],
     {

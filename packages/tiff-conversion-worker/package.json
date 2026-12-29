@@ -1,9 +1,9 @@
 {
-  "name": "image-conversion-worker",
+  "name": "tiff-conversion-worker",
   "version": "0.0.0-dev",
   "license": "MIT",
   "type": "module",
-  "main": "src/imageConversionWorkerMain.ts",
+  "main": "src/tiffConversionWorkerMain.ts",
   "scripts": {
     "test": "node --unhandled-rejections=warn --experimental-vm-modules ../../node_modules/jest/bin/jest.js --detectOpenHandles --forceExit"
   },
@@ -27,11 +27,9 @@
   "dependencies": {
     "@lvce-editor/rpc": "^6.16.0",
     "fast-png": "^8.0.0",
-    "heic-decode": "^2.1.0",
     "utif2": "^4.1.0"
   },
   "devDependencies": {
-    "@jest/globals": "^30.4.1",
-    "@types/heic-decode": "^2.0.0"
+    "@jest/globals": "^30.4.1"
   }
 }
