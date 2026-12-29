@@ -1,8 +1,9 @@
 import { expect, test } from '@jest/globals'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 interface ExtensionManifest {
   readonly configuration: Readonly<Record<string, { readonly default: unknown; readonly type: string }>>
+  readonly icon: string
   readonly rpc: readonly { readonly id: string; readonly name: string; readonly url: string }[]
   readonly workerName: string
 }
@@ -34,4 +35,9 @@ test('declares separate HEIC and TIFF conversion workers', () => {
       url: 'dist/tiffConversionWorkerMain.js',
     }),
   ])
+})
+
+test('declares an icon that exists in the extension media directory', () => {
+  expect(manifest.icon).toBe('media/icon.svg')
+  expect(existsSync(new URL(`../${manifest.icon}`, import.meta.url))).toBe(true)
 })
