@@ -1,7 +1,7 @@
 import { packageExtension, bundleJs } from '@lvce-editor/package-extension'
 import fs, { readFileSync } from 'node:fs'
 import path, { join } from 'node:path'
-import { root } from './root.js'
+import { root } from './root.ts'
 
 const extension = path.join(root, 'packages', 'extension')
 
