@@ -1,6 +1,7 @@
 {
   "id": "builtin.media-preview",
   "name": "Media Preview",
+  "icon": "media/icon.svg",
   "description": "Media Preview",
   "repository": "https://github.com/lvce-editor/media-preview",
   "browser": "dist/mediaPreviewMain.js",
