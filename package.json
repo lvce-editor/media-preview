@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "node packages/build/src/build.js",
-    "dev": "node ./packages/build/src/dev.js",
+    "build": "node packages/build/src/build.ts",
+    "dev": "node ./packages/build/src/dev.ts",
     "e2e": "npm run build && cd packages/e2e && npm run e2e",
     "e2e:headless": "npm run build && cd packages/e2e && npm run e2e:headless",
     "lint": "eslint . && prettier --check . && knip --no-config-hints",
@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@lvce-editor/eslint-config": "^20.2.0",
-    "@lvce-editor/test-with-playwright": "22.54.0",
+    "@lvce-editor/test-with-playwright": "22.23.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "jest": "^30.5.2",

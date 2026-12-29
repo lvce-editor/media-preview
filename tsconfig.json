@@ -4,7 +4,8 @@
   "references": [
     { "path": "./packages/dom-matrix" },
     { "path": "./packages/extension" },
-    { "path": "./packages/image-conversion-worker" },
+    { "path": "./packages/heic-conversion-worker" },
+    { "path": "./packages/tiff-conversion-worker" },
     { "path": "./packages/e2e" },
     { "path": "./packages/build" }
   ]
