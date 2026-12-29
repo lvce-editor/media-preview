@@ -1,11 +1,11 @@
 import { getCacheStorageItem, getFileHash, getPreference, readFileAsBlob, setCacheStorageItem } from '@lvce-editor/api'
 import type { ImageConversionOptions, ImageSource, ImageTier } from '../ImageSource/ImageSource.ts'
-import * as ImageConversionWorker from '../ImageConversionWorker/ImageConversionWorker.ts'
+import * as HeicConversionWorker from '../HeicConversionWorker/HeicConversionWorker.ts'
 import { convertHeicToPreviewUrlWithDependencies } from './ConvertHeicToPreviewUrlCore.ts'
 
 const convertHeicToUrl = async (uri: string, tier: ImageTier, options: ImageConversionOptions): Promise<ImageSource> => {
   return convertHeicToPreviewUrlWithDependencies(uri, tier, options, {
-    convert: ImageConversionWorker.convertHeicToPreview,
+    convert: HeicConversionWorker.convertHeicToPreview,
     createUrl: (blob) => URL.createObjectURL(blob),
     getCacheItem: getCacheStorageItem,
     getHash: getFileHash,

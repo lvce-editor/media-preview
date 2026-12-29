@@ -1,7 +1,7 @@
 import { packageExtension, bundleJs } from '@lvce-editor/package-extension'
 import fs, { readFileSync } from 'node:fs'
 import path, { join } from 'node:path'
-import { root } from './root.js'
+import { root } from './root.ts'
 
 const extension = path.join(root, 'packages', 'extension')
 
@@ -24,10 +24,12 @@ fs.cpSync(join(extension, 'media'), join(root, 'dist', 'media'), {
 })
 
 const extensionBundlePath = join(root, 'dist', 'dist', 'mediaPreviewMain.js')
-const imageConversionWorkerBundlePath = join(root, 'dist', 'dist', 'imageConversionWorkerMain.js')
+const heicConversionWorkerBundlePath = join(root, 'dist', 'dist', 'heicConversionWorkerMain.js')
+const tiffConversionWorkerBundlePath = join(root, 'dist', 'dist', 'tiffConversionWorkerMain.js')
 await Promise.all([
   bundleJs(join(extension, 'src', 'mediaPreviewMain.ts'), extensionBundlePath, false),
-  bundleJs(join(root, 'packages', 'image-conversion-worker', 'src', 'imageConversionWorkerMain.ts'), imageConversionWorkerBundlePath, false),
+  bundleJs(join(root, 'packages', 'heic-conversion-worker', 'src', 'heicConversionWorkerMain.ts'), heicConversionWorkerBundlePath, false),
+  bundleJs(join(root, 'packages', 'tiff-conversion-worker', 'src', 'tiffConversionWorkerMain.ts'), tiffConversionWorkerBundlePath, false),
 ])
 
 await packageExtension({

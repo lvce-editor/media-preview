@@ -1,6 +1,7 @@
 {
   "id": "builtin.media-preview",
   "name": "Media Preview",
+  "icon": "media/icon.svg",
   "description": "Media Preview",
   "repository": "https://github.com/lvce-editor/media-preview",
   "browser": "dist/mediaPreviewMain.js",
@@ -17,10 +18,17 @@
   "activation": ["onView:builtin.media-preview"],
   "rpc": [
     {
-      "id": "builtin.media-preview.image-conversion-worker",
+      "id": "builtin.media-preview.heic-conversion-worker",
       "type": "web-worker",
-      "name": "Media Preview Image Conversion Worker",
-      "url": "dist/imageConversionWorkerMain.js",
+      "name": "Media Preview HEIC Conversion Worker",
+      "url": "dist/heicConversionWorkerMain.js",
+      "contentSecurityPolicy": ["default-src 'none'", "script-src 'self' 'unsafe-eval'"]
+    },
+    {
+      "id": "builtin.media-preview.tiff-conversion-worker",
+      "type": "web-worker",
+      "name": "Media Preview TIFF Conversion Worker",
+      "url": "dist/tiffConversionWorkerMain.js",
       "contentSecurityPolicy": ["default-src 'none'", "script-src 'self' 'unsafe-eval'"]
     }
   ],
