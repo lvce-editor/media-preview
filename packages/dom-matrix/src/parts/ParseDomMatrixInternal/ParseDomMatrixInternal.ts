@@ -1,10 +1,8 @@
 import * as DomMatrix from '../DomMatrix/DomMatrix.ts'
 
-
 const toNumber = (a: string): number => {
   const value = Number(a)
   return value
-
 }
 
 const isBadNumber = (a: number): boolean => {
