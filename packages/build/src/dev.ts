@@ -1,6 +1,6 @@
 import { spawn } from 'child_process'
 import { join } from 'path'
-import { root } from './root.js'
+import { root } from './root.ts'
 
 const serverPath = join(root, 'node_modules', '@lvce-editor', 'server', 'bin', 'server.js')
 const esbuildPath = join(root, 'node_modules', '.bin', 'esbuild')
