@@ -1,19 +1,24 @@
 import * as DomMatrix from '../DomMatrix/DomMatrix.ts'
 
+const toNumber = (a: string): number => {
+  const value = Number(a)
+  return value
+}
+
+const isBadNumber = (a: number): boolean => {
+  return Number.isNaN(a)
+}
+
 export const parseDomMatrixInternal = (innerString: string): DOMMatrixReadOnly => {
   const parts = innerString.split(', ')
   if (parts.length !== 6) {
     return DomMatrix.create()
   }
-  const [aString, bString, cString, dString, eString, fString] = parts
-  const a = Number(aString)
-  const b = Number(bString)
-  const c = Number(cString)
-  const d = Number(dString)
-  const e = Number(eString)
-  const f = Number(fString)
-  if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(c) || Number.isNaN(d) || Number.isNaN(e) || Number.isNaN(f)) {
+  const nums = parts.map(toNumber)
+  const hasBadNumber = nums.some(isBadNumber)
+  if (hasBadNumber) {
     return DomMatrix.create()
   }
-  return new DOMMatrixReadOnly([a, b, c, d, e, f])
+
+  return new DOMMatrixReadOnly(nums)
 }
