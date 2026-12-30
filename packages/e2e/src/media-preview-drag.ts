@@ -1,26 +1,28 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'viewlet.media-preview-drag'
+export const name = 'media-preview-drag'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/drag-test.svg`,
     `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="red"/><rect x="960" width="960" height="540" fill="blue"/><rect y="540" width="960" height="540" fill="green"/><rect x="960" y="540" width="960" height="540" fill="yellow"/></svg>`,
   )
-  await Workspace.setUri(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Main.openUri(`${tmpDir}/drag-test.svg`)
 
   const preview = Locator('.MediaPreview')
   const content = Locator('.MediaPreviewContent')
   const imageWrapper = Locator('.MediaPreviewImageWrapper')
   await expect(preview).toBeVisible()
-  await expect(Locator('.MediaPreviewImage')).toHaveJSProperty('naturalWidth', 1920)
+  const image = Locator('.MediaPreviewImage')
+  await expect(image).toHaveJSProperty('naturalWidth', 1920)
   await expect(content).toHaveCSS('contain', 'none')
   await expect(imageWrapper).toHaveCSS('contain', 'none')
 
   await Command.execute('PointerCapture.mock')
   const deltaY = -100 * (navigator.userAgent.includes('Firefox') ? 114 / 52 : 1)
+  // @ts-expect-error The pinned runner supports pointer and wheel event initialization at runtime.
   await preview.dispatchEvent('wheel', {
     bubbles: true,
     clientX: 0,
@@ -28,17 +30,20 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
     deltaX: 0,
     deltaY,
   })
+  // @ts-expect-error The pinned runner supports pointer and wheel event initialization at runtime.
   await preview.dispatchEvent('pointerdown', {
     bubbles: true,
     button: 0,
     clientX: 100,
     clientY: 100,
   })
+  // @ts-expect-error The pinned runner supports pointer and wheel event initialization at runtime.
   await preview.dispatchEvent('pointermove', {
     bubbles: true,
     clientX: 130,
     clientY: 120,
   })
+  // @ts-expect-error The pinned runner supports pointer and wheel event initialization at runtime.
   await preview.dispatchEvent('pointerup', {
     bubbles: true,
     button: 0,
