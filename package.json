@@ -24,7 +24,6 @@
   },
   "devDependencies": {
     "@lvce-editor/eslint-config": "^20.2.0",
-    "@lvce-editor/test-with-playwright": "22.55.0",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "jest": "^30.5.2",
