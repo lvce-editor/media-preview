@@ -22,6 +22,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
   await expect(viewletImage).toBeVisible()
 
   // act
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await viewletImage.dispatchEvent('wheel', {
     bubbles: true,
     clientX: 0,
@@ -39,16 +40,19 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
   await Command.execute('PointerCapture.mock')
 
   // act
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await viewletImage.dispatchEvent('pointerdown', {
     bubbles: true,
     clientX: 0,
     clientY: 0,
   })
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await viewletImage.dispatchEvent('pointermove', {
     bubbles: true,
     clientX: 1,
     clientY: 0,
   })
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await viewletImage.dispatchEvent('pointerup', {
     bubbles: true,
     clientX: 0,

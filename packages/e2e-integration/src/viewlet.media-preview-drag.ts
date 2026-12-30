@@ -21,6 +21,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
 
   await Command.execute('PointerCapture.mock')
   const deltaY = -100 * (navigator.userAgent.includes('Firefox') ? 114 / 52 : 1)
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await preview.dispatchEvent('wheel', {
     bubbles: true,
     clientX: 0,
@@ -28,17 +29,20 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
     deltaX: 0,
     deltaY,
   })
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await preview.dispatchEvent('pointerdown', {
     bubbles: true,
     button: 0,
     clientX: 100,
     clientY: 100,
   })
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await preview.dispatchEvent('pointermove', {
     bubbles: true,
     clientX: 130,
     clientY: 120,
   })
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer and wheel events have no typed command yet
   await preview.dispatchEvent('pointerup', {
     bubbles: true,
     button: 0,

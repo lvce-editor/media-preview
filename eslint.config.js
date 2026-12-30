@@ -31,6 +31,14 @@ export default defineConfig([
     // },
   },
   {
+    // Test modules receive the harness API as an object whose members are not readonly. The test
+    // harness repository disables this rule for the same reason.
+    files: ['packages/e2e/**/*.ts', 'packages/e2e-integration/**/*.ts'],
+    rules: {
+      '@typescript-eslint/prefer-readonly-parameter-types': 'off',
+    },
+  },
+  {
     // The pinned application supplies its own Node runtime.
     files: ['.github/workflows/integration.yml'],
     rules: { 'github-actions/node-version-file': 'off', 'github-actions/on': 'off' },

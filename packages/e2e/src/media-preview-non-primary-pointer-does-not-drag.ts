@@ -7,6 +7,7 @@ export const test: Test = async ({ expect, Locator, Main }) => {
   await Main.openUri(uri)
 
   const preview = Locator('.MediaPreview')
+  /* eslint-disable @typescript-eslint/no-deprecated */
   // @ts-expect-error The pinned runner supports pointer event initialization at runtime.
   await preview.dispatchEvent('pointerdown', {
     bubbles: true,
@@ -15,6 +16,7 @@ export const test: Test = async ({ expect, Locator, Main }) => {
     clientY: 10,
     pointerId: 1,
   })
+  /* eslint-enable @typescript-eslint/no-deprecated */
 
   await expect(preview).toHaveClass('MediaPreview')
 }
