@@ -1,5 +1,4 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
-import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-drag-after-zoom-out'
 
@@ -16,8 +15,16 @@ const waitForExpectation = async (assertion: () => Promise<void>): Promise<void>
   await assertion()
 }
 
-export const test: Test = async ({ Command, expect, Locator, Main }) => {
-  const imageUri = getFixtureUri('../files/file.png')
+// Uses its own file: with --reuse-page, zoom and drag state is restored per URI, so sharing file.png leaks into other tests.
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
+  const tmpDir = await FileSystem.getTmpDir()
+  const imageUri = `${tmpDir}/drag-after-zoom-out.svg`
+  await FileSystem.setFiles([
+    {
+      content: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="red"/></svg>',
+      uri: imageUri,
+    },
+  ])
   await Main.openUri(imageUri)
   const image = Locator('.MediaPreviewImage')
   await waitForExpectation(() => expect(image).toHaveJSProperty('naturalWidth', 256))
