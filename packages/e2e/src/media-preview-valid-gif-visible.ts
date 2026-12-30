@@ -1,9 +1,10 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-valid-gif-visible'
 
 export const test: Test = async ({ expect, Locator, Main }) => {
-  const uri = import.meta.resolve('../files/sample.gif')
+  const uri = getFixtureUri('../files/sample.gif')
   await Main.openUri(uri)
 
   const image = Locator('.MediaPreviewImage')

@@ -7,6 +7,18 @@ export default defineConfig([
   ...config.recommendedActions,
   ...config.recommendedTsconfig,
   {
+    // The e2e Electron cache holds the downloaded application, which is not part of this repository.
+    ignores: ['**/.test-with-playwright/**'],
+  },
+  {
+    // Test modules receive the harness API as an object whose members are not readonly. The test
+    // harness repository disables this rule for the same reason.
+    files: ['packages/e2e/**/*.ts'],
+    rules: {
+      '@typescript-eslint/prefer-readonly-parameter-types': 'off',
+    },
+  },
+  {
     files: ['**/*.test.ts'],
     rules: {
       '@cspell/spellchecker': 'off',

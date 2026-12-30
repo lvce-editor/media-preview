@@ -1,9 +1,10 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-copy-path'
 
 export const test: Test = async ({ ClipBoard, Command, ContextMenu, expect, Locator, Main }) => {
-  const imageUri = import.meta.resolve('../files/file.png')
+  const imageUri = getFixtureUri('../files/file.png')
   await Main.openUri(imageUri)
 
   await ClipBoard.enableMemoryClipBoard()
