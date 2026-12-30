@@ -5,8 +5,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "e2e": "test-with-playwright",
-    "e2e:headless": "test-with-playwright --headless",
+    "e2e": "test-with-playwright --reuse-page",
+    "e2e:headless": "test-with-playwright --headless --reuse-page",
     "e2e:electron": "test-with-playwright --electron --electron-test-runner=test-worker"
   },
   "devDependencies": {
