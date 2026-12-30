@@ -1,4 +1,5 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-repeated-wheel-zoom-compounds'
 
@@ -16,7 +17,7 @@ const waitForExpectation = async (assertion: () => Promise<void>): Promise<void>
 }
 
 export const test: Test = async ({ Command, expect, Locator, Main }) => {
-  const imageUri = import.meta.resolve('../files/file.png')
+  const imageUri = getFixtureUri('../files/file.png')
   await Main.openUri(imageUri)
   const image = Locator('.MediaPreviewImage')
   await waitForExpectation(() => expect(image).toHaveJSProperty('naturalWidth', 256))

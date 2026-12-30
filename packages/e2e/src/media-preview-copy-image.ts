@@ -1,9 +1,14 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
+import { isElectron } from './_isElectron.ts'
 
 export const name = 'media-preview-copy-image'
 
+// Skipped only in Electron: the Electron app 0.131.1 does not provide the FileSystem.readFileAsBuffer command. Browser runs still cover this scenario.
+export const skip = isElectron()
+
 export const test: Test = async ({ ClipBoard, Command, ContextMenu, expect, Locator, Main }) => {
-  const imageUri = import.meta.resolve('../files/file.png')
+  const imageUri = getFixtureUri('../files/file.png')
   await Main.openUri(imageUri)
 
   await ClipBoard.enableMemoryClipBoard()

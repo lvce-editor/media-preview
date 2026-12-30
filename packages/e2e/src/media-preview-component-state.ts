@@ -2,9 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'media-preview-component-state'
 
+interface ComponentInfo {
+  readonly editable: boolean
+  readonly moduleId: string
+  readonly uid: number
+}
+
 interface ComponentStateValue {
-  readonly image: { readonly domMatrix?: unknown }
-  readonly view: { readonly error?: unknown; readonly errorMessage?: string }
+  readonly image: { readonly domMatrix: unknown }
+  readonly view: { readonly error: unknown; readonly errorMessage?: string }
 }
 
 export const test: Test = async ({ ComponentState, expect, FileSystem, Locator, Main }) => {

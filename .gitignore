@@ -133,3 +133,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Electron e2e cache: downloaded Lvce application, not repository content
+.test-with-playwright/
