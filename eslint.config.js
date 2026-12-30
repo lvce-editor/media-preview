@@ -7,6 +7,10 @@ export default defineConfig([
   ...config.recommendedActions,
   ...config.recommendedTsconfig,
   {
+    // The e2e Electron cache holds the downloaded application, which is not part of this repository.
+    ignores: ['**/.test-with-playwright/**'],
+  },
+  {
     files: ['**/*.test.ts'],
     rules: {
       '@cspell/spellchecker': 'off',

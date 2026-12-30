@@ -1,4 +1,5 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-electron-runtime.electron'
 
@@ -7,7 +8,7 @@ export const test: Test = async ({ expect, Locator, Main }) => {
   if (!navigator.userAgent.includes('Electron/')) {
     throw new Error(`expected an Electron user agent, got ${navigator.userAgent}`)
   }
-  const uri = import.meta.resolve('../files/file.png')
+  const uri = getFixtureUri('../files/file.png')
   await Main.openUri(uri)
 
   const image = Locator('.MediaPreviewImage')

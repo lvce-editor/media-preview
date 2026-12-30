@@ -1,11 +1,12 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-status-bar-items'
 
 export const test: Test = async ({ expect, Locator, Main, Settings }) => {
   await Settings.update({ 'statusBar.itemsVisible': true })
-  const firstUri = import.meta.resolve('../files/file.png')
-  const secondUri = import.meta.resolve('../files/sample.jpg')
+  const firstUri = getFixtureUri('../files/file.png')
+  const secondUri = getFixtureUri('../files/sample.jpg')
   await Main.openUris([firstUri, secondUri])
 
   const dimensions = Locator('.StatusBarItem[name="media-preview-dimensions"]')

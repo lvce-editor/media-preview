@@ -1,10 +1,11 @@
 // cspell:ignore apng
 import type { Test } from '@lvce-editor/test-with-playwright'
+import { getFixtureUri } from './_getFixtureUri.ts'
 
 export const name = 'media-preview-apng-visible'
 
 export const test: Test = async ({ expect, Locator, Main }) => {
-  const uri = import.meta.resolve('../files/sample.apng')
+  const uri = getFixtureUri('../files/sample.apng')
   await Main.openUri(uri)
 
   const image = Locator('.MediaPreviewImage')
