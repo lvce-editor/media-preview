@@ -49,3 +49,16 @@ jobs:
         run: node packages/build/src/build-static.ts
         env:
           PATH_PREFIX: auto
+  electron:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+      - run: npm ci
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Run Electron e2e tests
+        run: xvfb-run -a npm run e2e:electron
